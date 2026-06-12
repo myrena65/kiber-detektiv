@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Бюджет-Детектив | Кибербезопасность</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+    <style>
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-gold: #ffd700;
+            --neon-pink: #ff00aa;
+            --neon-green: #0aff0a;
+            --neon-red: #ff003c;
+            --dark-bg: #02040a;
+            --glass: rgba(10, 15, 30, 0.65);
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark-bg);
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            overflow: hidden;
+            overscroll-behavior: none;
+            width: 100vw;
+            height: 100dvh;
+        }
+
+        h1,
+        h2,
+        h3,
+        .cyber-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .bg-grid {
+            position: fixed;
+            inset: -50%;
+            width: 200%;
+            height: 200%;
+            background-image:
+                linear-gradient(rgba(0, 243, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 215, 0, 0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+            transform: perspective(600px) rotateX(60deg);
+            animation: gridMove 30s linear infinite;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: perspective(600px) rotateX(60deg) translateY(0);
+            }
+
+            100% {
+                transform: perspective(600px) rotateX(60deg) translateY(60px);
+            }
+        }
+
+        .vignette {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(2, 4, 10, 0.6) 60%, var(--dark-bg) 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            position: relative;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-gold), transparent);
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .text-glow {
+            text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+        }
+
+        .text-glow-gold {
+            text-shadow: 0 0 10px var(--neon-gold), 0 0 20px var(--neon-gold);
+        }
+
+        .text-glow-green {
+            text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green);
+        }
+
+        .text-glow-red {
+            text-shadow: 0 0 10px var(--neon-red), 0 0 20px var(--neon-red);
+        }
+
+        .glitch-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .glitch-wrapper::before,
+        .glitch-wrapper::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            opacity: 0.8;
+        }
+
+        .glitch-wrapper::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--neon-red);
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+
+        .glitch-wrapper::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--neon-cyan);
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% {
+                clip: rect(14px, 9999px, 121px, 0);
+            }
+
+            20% {
+                clip: rect(80px, 9999px, 30px, 0);
+            }
+
+            40% {
+                clip: rect(30px, 9999px, 90px, 0);
+            }
+
+            60% {
+                clip: rect(60px, 9999px, 10px, 0);
+            }
+
+            80% {
+                clip: rect(100px, 9999px, 140px, 0);
+            }
+
+            100% {
+                clip: rect(10px, 9999px, 80px, 0);
+            }
+        }
+
+        @keyframes glitch-anim-2 {
+            0% {
+                clip: rect(60px, 9999px, 10px, 0);
+            }
+
+            20% {
+                clip: rect(10px, 9999px, 100px, 0);
+            }
+
+            40% {
+                clip: rect(100px, 9999px, 50px, 0);
+            }
+
+            60% {
+                clip: rect(30px, 9999px, 120px, 0);
+            }
+
+            80% {
+                clip: rect(90px, 9999px, 20px, 0);
+            }
+
+            100% {
+                clip: rect(20px, 9999px, 70px, 0);
+            }
+        }
+
+        .scan-line {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+            opacity: 0.4;
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: scan 6s linear infinite;
+            pointer-events: none;
+            z-index: 50;
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        @keyframes scan {
+            0% {
+                top: 0%;
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.6;
+            }
+
+            90% {
+                opacity: 0.6;
+            }
+
+            100% {
+                top: 100%;
+                opacity: 0;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 243, 255, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-cyan);
+        }
+
+        .level-badge {
+            animation: pulse-border 2s infinite;
+        }
+
+        @keyframes pulse-border {
+            0% {
+                box-shadow: 0 0 0 0 rgba(10, 255, 10, 0.5);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(10, 255, 10, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(10, 255, 10, 0);
+            }
+        }
+
+        .suspicious-hover:hover {
+            background: rgba(255, 0, 60, 0.15);
+            border-radius: 4px;
+            cursor: help;
+        }
+
+        .btn-press {
+            transition: transform 0.1s, box-shadow 0.2s;
+        }
+
+        .btn-press:active {
+            transform: scale(0.96);
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            background: radial-gradient(circle, var(--neon-cyan), transparent);
+        }
+
+        .particle.gold {
+            background: radial-gradient(circle, var(--neon-gold), transparent);
+        }
+
+        @media (min-width: 1024px) {
+            .email-body-text {
+                font-size: 1.125rem;
+                line-height: 1.7;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="vignette"></div>
+    <div id="particles-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <main class="relative z-10 w-full h-full glass-card flex flex-col">
+        <div class="scan-line"></div>
+
+        <!-- Header -->
+        <header
+            class="h-14 md:h-20 flex-shrink-0 bg-black/40 border-b border-cyan-500/20 flex items-center justify-between px-3 md:px-8 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-cyan-900/20 via-transparent to-yellow-900/10"></div>
+
+            <div class="flex items-center gap-2 md:gap-4 relative z-10 min-w-0">
+                <div
+                    class="w-8 h-8 md:w-12 md:h-12 flex items-center justify-center bg-gray-900/80 rounded-full border border-cyan-400 shadow-[0_0_15px_rgba(0,243,255,0.4)] flex-shrink-0">
+                    <i class="fa-solid fa-building-columns text-cyan-400 text-sm md:text-xl"></i>
+                </div>
+                <div class="leading-tight min-w-0">
+                    <h1 class="text-sm md:text-2xl font-bold text-white tracking-wide md:tracking-wider glitch-wrapper cyber-font truncate"
+                        data-text="БЮДЖЕТ-ДЕТЕКТИВ">БЮДЖЕТ-ДЕТЕКТИВ</h1>
+                    <p
+                        class="text-cyan-300 text-[8px] md:text-xs tracking-[0.2em] md:tracking-[0.25em] uppercase opacity-80 hidden sm:block">
+                        Система защиты гос. финансов</p>
+                    <p class="text-cyan-300 text-[8px] tracking-[0.15em] uppercase opacity-80 sm:hidden">Защита финансов
+                    </p>
+                </div>
+            </div>
+
+            <!-- Stats Panel -->
+            <div class="flex gap-1.5 md:gap-4 relative z-10 flex-shrink-0">
+                <div
+                    class="bg-gray-900/80 p-1.5 md:p-3 px-2 md:px-4 rounded-lg border border-cyan-500/30 text-center min-w-[65px] md:min-w-[120px]">
+                    <div class="text-cyan-400 text-[8px] md:text-[10px] uppercase tracking-widest leading-none mb-1">
+                        Очки</div>
+                    <div class="text-base md:text-2xl font-bold text-white font-mono leading-none"><span
+                            id="score">0</span><span class="text-gray-500 text-xs md:text-base">/<span
+                                id="max-score">0</span></span></div>
+                </div>
+                <div
+                    class="bg-gray-900/80 p-1.5 md:p-3 px-2 md:px-4 rounded-lg border border-green-500/30 level-badge text-center min-w-[75px] md:min-w-[140px]">
+                    <div class="text-green-400 text-[8px] md:text-[10px] uppercase tracking-widest leading-none mb-1">
+                        Ранг</div>
+                    <div class="text-xs md:text-base font-bold text-green-400 cyber-font leading-tight" id="rank-text">
+                        НОВИЧОК</div>
+                    <div class="w-full bg-gray-700 h-1 md:h-1.5 mt-1.5 rounded-full overflow-hidden">
+                        <div class="bg-green-500 h-full w-0 transition-all duration-1000 shadow-[0_0_8px_var(--neon-green)]"
+                            id="xp-bar"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="flex-1 relative overflow-hidden flex flex-col min-h-0">
+
+            <!-- Intro Screen -->
+            <div id="intro-screen"
+                class="absolute inset-0 bg-[var(--dark-bg)]/90 backdrop-blur-xl z-20 flex flex-col items-center justify-center text-center p-4 md:p-12 overflow-y-auto">
+
+                <div class="relative w-full max-w-2xl mb-4 md:mb-10">
+                    <img src="17812568100210.png"
+                        alt="Cyber Security Shield"
+                        class="w-full h-40 md:h-72 object-cover rounded-2xl border border-cyan-500/30 shadow-[0_0_60px_rgba(0,243,255,0.2)]">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-[var(--dark-bg)] via-transparent to-transparent rounded-2xl">
+                    </div>
+                    <div class="absolute bottom-3 md:bottom-4 left-0 right-0 text-center">
+                        <div
+                            class="inline-block px-3 py-1 md:px-4 md:py-1.5 rounded-full bg-cyan-900/40 border border-cyan-400/50 text-cyan-300 text-[10px] md:text-sm backdrop-blur-md">
+                            <i class="fa-solid fa-shield-halved mr-1 md:mr-2"></i> Система активной защиты v2.0
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="text-xl md:text-4xl font-light mb-3 md:mb-6 cyber-font leading-tight px-2">
+                    Защита <span class="text-yellow-400 font-bold text-glow-gold">бюджета</span> <br
+                        class="md:hidden">от <span class="text-red-500 font-bold text-glow-red">угроз</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto mb-6 md:mb-10 text-sm md:text-lg leading-relaxed px-4">
+                    Проанализируйте сообщения. Найдите признаки фишинга и защитите государственные финансы.
+                </p>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4 mb-6 md:mb-12 max-w-3xl w-full px-4">
+                    <div
+                        class="glass-card p-3 md:p-5 rounded-xl text-center border-t-2 border-red-500 btn-press hover:bg-red-500/10 transition-colors">
+                        <i class="fa-solid fa-clock text-xl md:text-3xl text-red-500 mb-1.5 md:mb-2"></i>
+                        <div class="text-[10px] md:text-sm text-gray-300 font-semibold">Срочность</div>
+                    </div>
+                    <div
+                        class="glass-card p-3 md:p-5 rounded-xl text-center border-t-2 border-red-500 btn-press hover:bg-red-500/10 transition-colors">
+                        <i class="fa-solid fa-link text-xl md:text-3xl text-red-500 mb-1.5 md:mb-2"></i>
+                        <div class="text-[10px] md:text-sm text-gray-300 font-semibold">Странные ссылки</div>
+                    </div>
+                    <div
+                        class="glass-card p-3 md:p-5 rounded-xl text-center border-t-2 border-red-500 btn-press hover:bg-red-500/10 transition-colors">
+                        <i class="fa-solid fa-file-zipper text-xl md:text-3xl text-red-500 mb-1.5 md:mb-2"></i>
+                        <div class="text-[10px] md:text-sm text-gray-300 font-semibold">Опасные вложения</div>
+                    </div>
+                    <div
+                        class="glass-card p-3 md:p-5 rounded-xl text-center border-t-2 border-red-500 btn-press hover:bg-red-500/10 transition-colors">
+                        <i class="fa-solid fa-key text-xl md:text-3xl text-red-500 mb-1.5 md:mb-2"></i>
+                        <div class="text-[10px] md:text-sm text-gray-300 font-semibold">Запрос данных</div>
+                    </div>
+                </div>
+
+                <button onclick="startGame()"
+                    class="btn-press group relative inline-flex items-center justify-center w-full max-w-[280px] md:max-w-md px-6 md:px-12 py-3.5 md:py-5 text-sm md:text-lg font-bold text-white transition-all duration-300 bg-gradient-to-r from-cyan-600 to-blue-700 rounded-full hover:from-cyan-500 hover:to-blue-600 hover:shadow-[0_0_50px_rgba(0,243,255,0.5)] cyber-font tracking-wide md:tracking-wider overflow-hidden border border-cyan-400/50">
+                    <span class="relative z-10 flex items-center gap-2 md:gap-3">
+                        <i
+                            class="fa-solid fa-fingerprint text-lg md:text-2xl group-hover:rotate-12 transition-transform"></i>
+                        НАЧАТЬ РАССЛЕДОВАНИЕ
+                    </span>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-cyan-400 to-yellow-500 opacity-0 group-hover:opacity-20 transition-opacity">
+                    </div>
+                </button>
+            </div>
+
+            <!-- Game Interface -->
+            <div id="game-area" class="hidden opacity-0 flex-1 flex flex-col p-3 md:p-8 lg:p-12 h-full min-h-0">
+
+                <!-- Progress Indicator -->
+                <div
+                    class="flex justify-between items-center mb-3 md:mb-6 text-[10px] md:text-sm text-gray-400 flex-shrink-0">
+                    <span class="flex items-center gap-1.5 md:gap-2"><i
+                            class="fa-solid fa-folder-open text-cyan-400"></i> <span class="hidden sm:inline">Входящие:
+                            Проверка писем</span><span class="sm:hidden">Проверка</span></span>
+                    <span
+                        class="font-mono bg-gray-800/50 px-2 md:px-3 py-1 md:py-1.5 rounded border border-gray-700">Письмо
+                        <span id="current-task-num" class="text-white font-bold">1</span>/<span
+                            id="total-tasks">5</span></span>
+                </div>
+
+                <!-- Email Simulation Window -->
+                <div
+                    class="flex-1 bg-gray-900/80 rounded-xl md:rounded-2xl border border-gray-700 shadow-2xl overflow-hidden relative group backdrop-blur-sm min-h-0 flex flex-col max-w-5xl mx-auto w-full">
+                    <!-- Fake Browser Header -->
+                    <div
+                        class="bg-gray-800/90 px-3 md:px-6 py-2 md:py-3 flex items-center gap-2 md:gap-3 border-b border-gray-700 flex-shrink-0">
+                        <div class="flex gap-1.5 md:gap-2">
+                            <div class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-red-500"></div>
+                            <div class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-green-500"></div>
+                        </div>
+                        <div class="ml-1 md:ml-4 bg-gray-900 px-2 md:px-4 py-1 md:py-1.5 rounded text-[9px] md:text-sm text-gray-400 font-mono flex-1 text-center truncate border border-gray-700"
+                            id="fake-url">
+                            https://mail.service.com/inbox
+                        </div>
+                        <i class="fa-solid fa-lock text-green-500 text-xs md:text-sm"></i>
+                    </div>
+
+                    <!-- Email Body: Scrollable -->
+                    <div class="flex-1 overflow-y-auto p-4 md:p-10 lg:p-12 relative">
+                        <div
+                            class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3 md:gap-4 mb-4 md:mb-8 border-b border-gray-800 pb-4 md:pb-6">
+                            <div class="flex-1 w-full min-w-0">
+                                <div
+                                    class="text-gray-400 text-xs md:text-base mb-1.5 md:mb-2 flex items-center gap-2 flex-wrap">
+                                    <span class="text-gray-500 flex-shrink-0">От:</span>
+                                    <span
+                                        class="text-white font-mono bg-gray-800 px-2 md:px-3 py-0.5 md:py-1 rounded suspicious-hover text-xs md:text-base break-all border border-gray-700"
+                                        id="email-sender" title="Наведите для проверки">loading...</span>
+                                </div>
+                                <div class="text-gray-400 text-xs md:text-base flex items-start gap-2">
+                                    <span class="text-gray-500 flex-shrink-0">Тема:</span>
+                                    <span class="font-bold text-xs md:text-lg break-words"
+                                        id="email-subject">loading...</span>
+                                </div>
+                            </div>
+                            <div
+                                class="text-right text-gray-500 text-[10px] md:text-sm font-mono bg-gray-800/50 px-3 md:px-4 py-1.5 md:py-2 rounded-lg flex-shrink-0 whitespace-nowrap border border-gray-700/50">
+                                <div id="email-date">12 Июня 2026</div>
+                                <div class="text-gray-600">14:32 MSK</div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 md:space-y-6 text-gray-300 email-body-text" id="email-body-container">
+                            <p id="email-greeting" class="text-white font-semibold text-sm md:text-xl"></p>
+                            <p id="email-text" class="break-words leading-relaxed text-sm md:text-base"></p>
+
+                            <div class="my-6 md:my-10 flex justify-center" id="email-button-container">
+                                <button
+                                    class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 md:py-4 px-6 md:px-10 rounded-lg md:rounded-xl shadow-lg transition-all transform hover:scale-105 flex items-center gap-2 md:gap-3 text-xs md:text-base tracking-wider btn-press border border-blue-500/30"
+                                    id="email-action-btn">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                    <span id="email-btn-text">Действие</span>
+                                </button>
+                            </div>
+
+                            <p class="text-[10px] md:text-sm text-gray-600 mt-6 md:mt-12 italic border-t border-gray-800 pt-4 md:pt-6"
+                                id="email-footer"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div
+                    class="h-auto md:h-24 flex-shrink-0 grid grid-cols-2 gap-3 md:gap-6 mt-4 md:mt-8 max-w-5xl mx-auto w-full pb-2 md:pb-4">
+                    <button onclick="handleDecision('safe')"
+                        class="btn-press group relative overflow-hidden rounded-xl md:rounded-2xl bg-gray-800/50 p-0.5 md:p-1 transition-all hover:bg-green-500/20 hover:shadow-[0_0_30px_rgba(10,255,10,0.3)] border border-transparent hover:border-green-500/50">
+                        <div
+                            class="relative flex items-center justify-center gap-2 md:gap-4 rounded-lg md:rounded-xl bg-gray-900 px-2 md:px-6 py-3 md:py-5 transition-all group-hover:bg-transparent h-full">
+                            <div
+                                class="w-10 h-10 md:w-14 md:h-14 rounded-full bg-green-500/20 flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0 border border-green-500/30">
+                                <i class="fa-solid fa-shield-halved text-lg md:text-2xl text-green-500"></i>
+                            </div>
+                            <div class="text-left min-w-0">
+                                <div
+                                    class="font-bold text-white text-xs md:text-xl group-hover:text-green-400 cyber-font leading-tight">
+                                    БЕЗОПАСНО</div>
+                                <div class="text-[9px] md:text-sm text-gray-400 leading-tight mt-0.5 md:mt-1">Офиц.
+                                    письмо</div>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button onclick="handleDecision('phishing')"
+                        class="btn-press group relative overflow-hidden rounded-xl md:rounded-2xl bg-gray-800/50 p-0.5 md:p-1 transition-all hover:bg-red-500/20 hover:shadow-[0_0_30px_rgba(255,0,60,0.3)] border border-transparent hover:border-red-500/50">
+                        <div
+                            class="relative flex items-center justify-center gap-2 md:gap-4 rounded-lg md:rounded-xl bg-gray-900 px-2 md:px-6 py-3 md:py-5 transition-all group-hover:bg-transparent h-full">
+                            <div
+                                class="w-10 h-10 md:w-14 md:h-14 rounded-full bg-red-500/20 flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0 border border-red-500/30">
+                                <i class="fa-solid fa-skull-crossbones text-lg md:text-2xl text-red-500"></i>
+                            </div>
+                            <div class="text-left min-w-0">
+                                <div
+                                    class="font-bold text-white text-xs md:text-xl group-hover:text-red-400 cyber-font leading-tight">
+                                    ФИШИНГ</div>
+                                <div class="text-[9px] md:text-sm text-gray-400 leading-tight mt-0.5 md:mt-1">Мошенники!
+                                </div>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result Overlay -->
+            <div id="result-overlay"
+                class="hidden absolute inset-0 bg-black/95 backdrop-blur-xl z-30 flex flex-col items-center justify-center p-4 md:p-12 text-center rounded-none overflow-y-auto">
+                <div id="result-icon" class="text-4xl md:text-7xl mb-3 md:mb-6"></div>
+                <h3 id="result-title" class="text-xl md:text-4xl font-bold mb-2 md:mb-4 cyber-font"></h3>
+
+                <div
+                    class="bg-gray-900/80 border border-gray-700 rounded-xl md:rounded-2xl p-3 md:p-8 max-w-2xl w-full mb-4 md:mb-8 text-left shadow-2xl">
+                    <div
+                        class="text-[9px] md:text-xs text-gray-400 uppercase tracking-widest mb-2 md:mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass text-cyan-400 text-base md:text-lg"></i> Анализ детектива
+                    </div>
+                    <p id="result-desc" class="text-gray-300 leading-relaxed text-xs md:text-lg mb-3 md:mb-6"></p>
+                    <div id="result-signs" class="space-y-1.5 md:space-y-3"></div>
+                </div>
+
+                <button onclick="nextLevel()"
+                    class="btn-press px-6 md:px-12 py-3 md:py-4 bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-500 hover:to-blue-600 text-white rounded-full font-bold shadow-[0_0_30px_rgba(8,145,178,0.6)] transition-all transform hover:scale-105 cyber-font tracking-wider text-xs md:text-base flex items-center gap-2 md:gap-3 border border-cyan-400/50 w-full max-w-[280px] md:max-w-none justify-center">
+                    <span id="next-btn-text">СЛЕДУЮЩЕЕ ПИСЬМО</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    
+
+    <script>
+        const tasks = [
+            {
+                id: 1,
+                type: 'phishing',
+                sender: 'urgent@minfin-budget-verify.xyz',
+                subject: 'СРОЧНО: Подтверждение перевода бюджетных средств',
+                greeting: 'Уважаемый получатель средств,',
+                body: 'В связи с изменениями в реестре, необходимо срочно подтвердить банковские реквизиты для перечисления бюджетных субсидий. Перейдите по ссылке для верификации в течение 2 часов, иначе финансирование будет приостановлено.',
+                btnText: 'ПОДТВЕРДИТЬ РЕКВИЗИТЫ',
+                btnIcon: 'fa-money-bill-transfer',
+                footer: 'Департамент бюджетного учета (неофициальный)',
+                url: 'http://minfin-budget-verify.xyz/auth',
+                signs: [
+                    { icon: 'fa-globe', text: 'Подозрительный домен: .xyz вместо .gov.ru' },
+                    { icon: 'fa-clock', text: 'Искусственная срочность (2 часа)' },
+                    { icon: 'fa-credit-card', text: 'Запрос банковских реквизитов по ссылке' }
+                ]
+            },
+            {
+                id: 2,
+                type: 'safe',
+                sender: 'noreply@roskazna.ru',
+                subject: 'Статус исполнения бюджетного обязательства № 77-А',
+                greeting: 'Здравствуйте!',
+                body: 'Бюджетное обязательство № 77-А успешно принято к исполнению. Документы доступны для скачивания в вашем личном кабинете системы "Электронный бюджет".',
+                btnText: 'Перейти в Электронный бюджет',
+                btnIcon: 'fa-arrow-right-to-bracket',
+                footer: 'Федеральное казначейство',
+                url: 'https://www.roskazna.ru/',
+                signs: [
+                    { icon: 'fa-check-circle', text: 'Официальный государственный домен (.ru)' },
+                    { icon: 'fa-file-contract', text: 'Конкретный номер обязательства' },
+                    { icon: 'fa-info-circle', text: 'Информационный характер, нет ссылок на ввод данных' }
+                ]
+            },
+            {
+                id: 3,
+                type: 'phishing',
+                sender: 'accounting@stroy-garant.net',
+                subject: 'Счет на оплату капитального ремонта (Срочно!)',
+                greeting: 'Коллеги,',
+                body: 'Направляем обновленный счет на оплату выполненных работ. В связи с изменением налоговых ставок, срочно оплатите до конца рабочего дня. Пароль от архива со счетом: 12345.',
+                btnText: 'Скачать счет_2026.zip',
+                btnIcon: 'fa-file-zipper',
+                footer: 'Бухгалтерия ООО "СтройГарант"',
+                url: 'http://stroy-garant.net/docs.zip',
+                signs: [
+                    { icon: 'fa-envelope', text: 'Публичный домен .net для госконтракта' },
+                    { icon: 'fa-file-archive', text: 'Подозрительный вложенный архив .zip' },
+                    { icon: 'fa-key', text: 'Простой пароль в открытом тексте' }
+                ]
+            },
+            {
+                id: 4,
+                type: 'phishing',
+                sender: 'support@gos-tech-update.com',
+                subject: 'Обновление сертификатов ЭП для системы "Электронный бюджет"',
+                greeting: 'Уважаемый пользователь,',
+                body: 'Ваш сертификат электронной подписи истекает. Для бесперебойной работы в системе и доступа к бюджетным лимитам необходимо подтвердить учетные данные ЕСИА по ссылке ниже.',
+                btnText: 'Подтвердить учетные данные ЕСИА',
+                btnIcon: 'fa-id-card',
+                footer: 'Техническая поддержка "ГосТех"',
+                url: 'http://gos-tech-update.com/esia-login',
+                signs: [
+                    { icon: 'fa-triangle-exclamation', text: 'Запрос учетных данных ЕСИА по сторонней ссылке' },
+                    { icon: 'fa-globe', text: 'Подозрительный домен .com вместо .ru' },
+                    { icon: 'fa-user-shield', text: 'Настоящие системы не просят пароль по email' }
+                ]
+            },
+            {
+                id: 5,
+                type: 'safe',
+                sender: 'no_reply@nalog.gov.ru',
+                subject: 'Уведомление о зачислении налоговых платежей в бюджет',
+                greeting: 'Уважаемый налогоплательщик!',
+                body: 'Информируем вас о зачислении налоговых платежей в доход бюджета на сумму 1 500 000 руб. Детализация доступна в личном кабинете юридического лица.',
+                btnText: 'Открыть личный кабинет',
+                btnIcon: 'fa-building-columns',
+                footer: 'Федеральная налоговая служба',
+                url: 'https://lkul.nalog.ru/',
+                signs: [
+                    { icon: 'fa-check-circle', text: 'Официальный домен .gov.ru' },
+                    { icon: 'fa-user', text: 'Корректное обращение' },
+                    { icon: 'fa-thumbs-up', text: 'Информационное сообщение без срочных требований' }
+                ]
+            }
+        ];
+
+        const ranks = ['НОВИЧОК', 'СПЕЦИАЛИСТ', 'ЭКСПЕРТ', 'ГЛАВНЫЙ АУДИТОР'];
+        const state = { score: 0, total: 0, currentLevel: 0 };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            document.getElementById('total-tasks').innerText = tasks.length;
+            document.getElementById('max-score').innerText = tasks.length;
+
+            anime({
+                targets: 'main',
+                opacity: [0, 1],
+                easing: 'easeOutExpo',
+                duration: 1200
+            });
+        });
+
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const count = window.innerWidth < 768 ? 25 : 50;
+
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                const isGold = Math.random() > 0.7;
+                p.className = `particle ${isGold ? 'gold' : ''}`;
+                const size = Math.random() * 3 + 1;
+                p.style.width = `${size}px`;
+                p.style.height = `${size}px`;
+                p.style.left = `${Math.random() * 100}vw`;
+                p.style.top = `${Math.random() * 100}vh`;
+                p.style.opacity = Math.random() * 0.5;
+                container.appendChild(p);
+
+                anime({
+                    targets: p,
+                    translateY: [0, -150 - Math.random() * 200],
+                    translateX: [0, (Math.random() - 0.5) * 120],
+                    opacity: [0, 0.7, 0],
+                    easing: 'linear',
+                    duration: 10000 + Math.random() * 15000,
+                    loop: true,
+                    delay: Math.random() * 5000
+                });
+            }
+        }
+
+        function startGame() {
+            const intro = document.getElementById('intro-screen');
+            const gameArea = document.getElementById('game-area');
+
+            anime({
+                targets: intro,
+                opacity: 0,
+                scale: 0.95,
+                duration: 500,
+                easing: 'easeInQuad',
+                complete: () => {
+                    intro.classList.add('hidden');
+                    gameArea.classList.remove('hidden');
+                    void gameArea.offsetWidth;
+                    gameArea.classList.remove('opacity-0');
+                    loadScenario(0);
+                }
+            });
+        }
+
+        function loadScenario(index) {
+            if (index >= tasks.length) {
+                endGame();
+                return;
+            }
+
+            state.currentLevel = index;
+            const task = tasks[index];
+
+            document.getElementById('current-task-num').innerText = index + 1;
+            document.getElementById('email-sender').innerText = task.sender;
+            document.getElementById('email-subject').innerText = task.subject;
+            document.getElementById('email-subject').className = task.type === 'phishing' ? 'font-bold text-xs md:text-lg text-red-400 break-words' : 'font-bold text-xs md:text-lg text-blue-300 break-words';
+            document.getElementById('email-greeting').innerText = task.greeting;
+            document.getElementById('email-text').innerText = task.body;
+            document.getElementById('email-btn-text').innerText = task.btnText;
+            document.getElementById('email-action-btn').querySelector('i').className = `fa-solid ${task.btnIcon}`;
+            document.getElementById('email-footer').innerText = task.footer;
+            document.getElementById('fake-url').innerText = task.url;
+
+            const btn = document.getElementById('email-action-btn');
+            btn.className = task.type === 'phishing'
+                ? 'bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 md:py-4 px-6 md:px-10 rounded-lg md:rounded-xl shadow-lg transition-all transform hover:scale-105 flex items-center gap-2 md:gap-3 text-xs md:text-base tracking-wider suspicious-hover btn-press border border-red-500/30'
+                : 'bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 md:py-4 px-6 md:px-10 rounded-lg md:rounded-xl shadow-lg transition-all transform hover:scale-105 flex items-center gap-2 md:gap-3 text-xs md:text-base tracking-wider btn-press border border-blue-500/30';
+
+            document.getElementById('result-overlay').classList.add('hidden');
+
+            anime({
+                targets: '#game-area',
+                opacity: [0.5, 1],
+                translateX: [20, 0],
+                easing: 'easeOutQuad',
+                duration: 600
+            });
+        }
+
+        function handleDecision(userChoice) {
+            const task = tasks[state.currentLevel];
+            const isCorrect = userChoice === task.type;
+
+            state.total++;
+            if (isCorrect) state.score++;
+
+            updateStats();
+            showResult(isCorrect, task);
+        }
+
+        function showResult(isCorrect, task) {
+            const overlay = document.getElementById('result-overlay');
+            const icon = document.getElementById('result-icon');
+            const title = document.getElementById('result-title');
+            const desc = document.getElementById('result-desc');
+            const signsContainer = document.getElementById('result-signs');
+
+            overlay.classList.remove('hidden');
+            signsContainer.innerHTML = '';
+
+            if (isCorrect) {
+                icon.innerHTML = '<i class="fa-solid fa-shield-cat text-green-500 text-glow-green"></i>';
+                title.innerText = "ВЕРНО!";
+                title.className = "text-xl md:text-4xl font-bold mb-2 md:mb-4 cyber-font text-green-400 text-glow-green";
+                desc.innerText = "Отличная работа! Вы надежно защитили бюджетные средства.";
+
+                task.signs.forEach((sign) => {
+                    signsContainer.innerHTML += `
+                        <div class="flex items-center gap-2 md:gap-3 text-[10px] md:text-sm text-green-300 bg-green-900/20 p-2 md:p-3 rounded-lg border-l-4 border-green-500" style="opacity:0; transform: translateX(-15px);">
+                            <i class="fa-solid ${sign.icon} text-green-500 w-4 md:w-5 flex-shrink-0 text-sm md:text-base"></i>
+                            <span>${sign.text}</span>
+                        </div>`;
+                });
+
+                anime({ targets: overlay, backgroundColor: ['rgba(0,0,0,0.95)', 'rgba(0,40,0,0.95)', 'rgba(0,0,0,0.95)'], duration: 600 });
+                anime({ targets: '#result-signs > div', opacity: [0, 1], translateX: [-15, 0], delay: anime.stagger(100), duration: 500, easing: 'easeOutQuad' });
+            } else {
+                icon.innerHTML = '<i class="fa-solid fa-biohazard text-red-500 text-glow-red"></i>';
+                title.innerText = "ОШИБКА!";
+                title.className = "text-xl md:text-4xl font-bold mb-2 md:mb-4 cyber-font text-red-500 text-glow-red";
+                desc.innerText = "Вы попались на уловку мошенников. Вот что должно было вас насторожить:";
+
+                task.signs.forEach((sign) => {
+                    signsContainer.innerHTML += `
+                        <div class="flex items-center gap-2 md:gap-3 text-[10px] md:text-sm text-red-300 bg-red-900/20 p-2 md:p-3 rounded-lg border-l-4 border-red-500" style="opacity:0; transform: translateX(-15px);">
+                            <i class="fa-solid ${sign.icon} text-red-500 w-4 md:w-5 flex-shrink-0 text-sm md:text-base"></i>
+                            <span>${sign.text}</span>
+                        </div>`;
+                });
+
+                anime({
+                    targets: overlay,
+                    translateX: [{ value: -15, duration: 100 }, { value: 15, duration: 100 }, { value: -15, duration: 100 }, { value: 15, duration: 100 }, { value: 0, duration: 100 }],
+                    easing: 'easeInOutQuad'
+                });
+                anime({ targets: '#result-signs > div', opacity: [0, 1], translateX: [-15, 0], delay: anime.stagger(100), duration: 500, easing: 'easeOutQuad' });
+            }
+
+            document.getElementById('next-btn-text').innerText = state.currentLevel + 1 >= tasks.length ? 'ЗАВЕРШИТЬ МИССИЮ' : 'СЛЕДУЮЩЕЕ ПИСЬМО';
+        }
+
+        function nextLevel() {
+            loadScenario(state.currentLevel + 1);
+        }
+
+        function endGame() {
+            const overlay = document.getElementById('result-overlay');
+            overlay.classList.remove('hidden');
+
+            const percentage = (state.score / state.total) * 100;
+            let finalMsg = "", finalIcon = "", finalColor = "";
+
+            if (percentage === 100) {
+                finalMsg = "Идеальный результат! Вы надежно защищаете бюджетные средства от киберугроз.";
+                finalIcon = '<i class="fa-solid fa-trophy text-yellow-400 text-glow-gold"></i>';
+                finalColor = "text-yellow-400";
+            } else if (percentage >= 60) {
+                finalMsg = "Хороший результат! Вы знаете основы, но мошенники иногда могут вас обмануть.";
+                finalIcon = '<i class="fa-solid fa-medal text-cyan-400 text-glow"></i>';
+                finalColor = "text-cyan-400";
+            } else {
+                finalMsg = "Вам срочно нужно повысить уровень киберграмотности! Бюджет под угрозой.";
+                finalIcon = '<i class="fa-solid fa-triangle-exclamation text-red-500 text-glow-red"></i>';
+                finalColor = "text-red-500";
+            }
+
+            document.getElementById('result-icon').innerHTML = finalIcon;
+            document.getElementById('result-title').innerText = "МИССИЯ ЗАВЕРШЕНА";
+            document.getElementById('result-title').className = `text-xl md:text-4xl font-bold mb-2 md:mb-4 cyber-font ${finalColor}`;
+            document.getElementById('result-desc').innerHTML = `Результат: <span class="text-white font-bold text-lg md:text-2xl">${state.score}</span> из <span class="text-white font-bold text-lg md:text-2xl">${state.total}</span><br><br>${finalMsg}`;
+            document.getElementById('result-signs').innerHTML = '';
+
+            const btn = overlay.querySelector('button');
+            btn.innerHTML = '<span>ИГРАТЬ СНОВА</span> <i class="fa-solid fa-rotate-right ml-1 md:ml-2"></i>';
+            btn.onclick = () => location.reload();
+        }
+
+        function updateStats() {
+            anime({
+                targets: '#score',
+                innerHTML: state.score,
+                round: 1,
+                easing: 'easeOutExpo',
+                duration: 800
+            });
+
+            document.getElementById('max-score').innerText = state.total;
+
+            const xpBar = document.getElementById('xp-bar');
+            const percentage = state.total > 0 ? (state.score / state.total) * 100 : 0;
+            xpBar.style.width = `${percentage}%`;
+
+            let rankIndex = 0;
+            if (state.score >= 1) rankIndex = 1;
+            if (state.score >= 3) rankIndex = 2;
+            if (state.score >= 5) rankIndex = 3;
+
+            const rankText = document.getElementById('rank-text');
+            if (rankText.innerText !== ranks[rankIndex]) {
+                rankText.innerText = ranks[rankIndex];
+                anime({
+                    targets: rankText,
+                    scale: [1, 1.3, 1],
+                    color: ['#0aff0a', '#ffffff', '#0aff0a'],
+                    duration: 800,
+                    easing: 'easeOutElastic(1, .5)'
+                });
+            }
+        }
+    </script>
+</body>
+
+</html>
